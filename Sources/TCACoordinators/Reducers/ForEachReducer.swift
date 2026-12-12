@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import IssueReporting
 
 /// Adapted from a similar function in The Composable Architecture, that was deprecated in favour of an
 /// IdentifiedArray-based version. In general, it might be considered unwise to identify child reducers by
@@ -100,11 +101,11 @@ public func runtimeWarn(
 ) {
   #if DEBUG
     let message = message()
-    if _XCTIsTesting {
+    if isTesting {
       if let file, let line {
-        XCTFail(message, file: file, line: line)
+        reportIssue(message, filePath: file, line: line)
       } else {
-        XCTFail(message)
+        reportIssue(message)
       }
     } else {
       fputs("[TCACoordinators] \(message)\n", stderr)
